@@ -1,0 +1,50 @@
+buildscript {
+    ext {
+        junitJupiterVersion = '5.9.2'
+        assertjVersion = '3.25.3'
+    }
+}
+
+plugins {
+    id 'java-gradle-plugin'
+}
+
+group = 'ru.pavelriazanov'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(Test) {
+    systemProperty 'file.encoding', 'UTF-8'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation gradleApi()
+    testImplementation "org.junit.jupiter:junit-jupiter:${junitJupiterVersion}"
+    testImplementation "org.assertj:assertj-core:${assertjVersion}"
+}
+
+gradlePlugin {
+    plugins {
+        multithreadTest {
+            id = 'ru.pavelriazanov.multithread-test'
+            implementationClass = 'ru.pavelriazanov.gradle.MultithreadTestPlugin'
+        }
+    }
+}
+
+test {
+    useJUnitPlatform()
+}
